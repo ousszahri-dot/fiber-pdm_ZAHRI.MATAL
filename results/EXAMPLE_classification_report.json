@@ -1,0 +1,52 @@
+{
+  "accuracy": 0.9708,
+  "macro_f1": 0.9613,
+  "macro_precision": 0.9648,
+  "macro_recall": 0.958,
+  "roc_auc_ovr_macro": 0.9981,
+  "per_class": {
+    "bending_loss": {
+      "precision": 0.9043,
+      "recall": 0.8595,
+      "f1": 0.8814,
+      "support": 121
+    },
+    "connector_contamination": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 140
+    },
+    "fiber_cut": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "support": 59
+    },
+    "healthy": {
+      "precision": 0.9857,
+      "recall": 1.0,
+      "f1": 0.9928,
+      "support": 550
+    },
+    "optical_power_degradation": {
+      "precision": 1.0,
+      "recall": 0.9891,
+      "f1": 0.9945,
+      "support": 92
+    },
+    "progressive_attenuation": {
+      "precision": 0.9508,
+      "recall": 0.9748,
+      "f1": 0.9627,
+      "support": 119
+    },
+    "splice_loss": {
+      "precision": 0.913,
+      "recall": 0.8824,
+      "f1": 0.8974,
+      "support": 119
+    }
+  },
+  "note": "Metrics computed on SIMULATED held-out test set."
+}

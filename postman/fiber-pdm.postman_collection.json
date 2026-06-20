@@ -1,0 +1,67 @@
+{
+  "info": {
+    "name": "Fiber-Optic Predictive Maintenance API",
+    "description": "PoC API for anomaly detection, fault classification and failure-risk prediction on optical links. All models trained on SIMULATED data.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:8000" }
+  ],
+  "item": [
+    {
+      "name": "GET /health",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+      }
+    },
+    {
+      "name": "POST /predict (connector contamination)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tx_power_dbm\": 2.0,\n  \"rx_power_dbm\": -24.5,\n  \"span_length_km\": 40.0,\n  \"otdr_total_loss_db\": 12.3,\n  \"otdr_reflectance_db\": -27.0,\n  \"otdr_event_count\": 4,\n  \"temperature_c\": 23.0,\n  \"humidity_pct\": 55.0,\n  \"error_count\": 6,\n  \"alarm_count\": 1,\n  \"hist_failures_12m\": 0\n}"
+        },
+        "url": { "raw": "{{base_url}}/predict", "host": ["{{base_url}}"], "path": ["predict"] }
+      }
+    },
+    {
+      "name": "POST /predict (fiber cut)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tx_power_dbm\": 2.0,\n  \"rx_power_dbm\": -40.0,\n  \"span_length_km\": 40.0,\n  \"otdr_total_loss_db\": 35.0,\n  \"otdr_reflectance_db\": -14.0,\n  \"otdr_event_count\": 6,\n  \"temperature_c\": 22.0,\n  \"humidity_pct\": 50.0,\n  \"error_count\": 45,\n  \"alarm_count\": 9,\n  \"hist_failures_12m\": 1\n}"
+        },
+        "url": { "raw": "{{base_url}}/predict", "host": ["{{base_url}}"], "path": ["predict"] }
+      }
+    },
+    {
+      "name": "POST /anomaly-detection",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tx_power_dbm\": 2.0,\n  \"rx_power_dbm\": -40.0,\n  \"span_length_km\": 40.0,\n  \"otdr_total_loss_db\": 35.0,\n  \"otdr_reflectance_db\": -14.0,\n  \"otdr_event_count\": 6,\n  \"temperature_c\": 22.0,\n  \"humidity_pct\": 50.0,\n  \"error_count\": 45,\n  \"alarm_count\": 9,\n  \"hist_failures_12m\": 1\n}"
+        },
+        "url": { "raw": "{{base_url}}/anomaly-detection", "host": ["{{base_url}}"], "path": ["anomaly-detection"] }
+      }
+    },
+    {
+      "name": "POST /fault-classification",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"tx_power_dbm\": 2.0,\n  \"rx_power_dbm\": -24.5,\n  \"span_length_km\": 40.0,\n  \"otdr_total_loss_db\": 12.3,\n  \"otdr_reflectance_db\": -27.0,\n  \"otdr_event_count\": 4,\n  \"temperature_c\": 23.0,\n  \"humidity_pct\": 55.0,\n  \"error_count\": 6,\n  \"alarm_count\": 1,\n  \"hist_failures_12m\": 0\n}"
+        },
+        "url": { "raw": "{{base_url}}/fault-classification", "host": ["{{base_url}}"], "path": ["fault-classification"] }
+      }
+    }
+  ]
+}

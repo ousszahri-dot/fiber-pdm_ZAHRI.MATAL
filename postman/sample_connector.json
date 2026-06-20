@@ -1,0 +1,13 @@
+{
+  "tx_power_dbm": 2.0,
+  "rx_power_dbm": -24.5,
+  "span_length_km": 40.0,
+  "otdr_total_loss_db": 12.3,
+  "otdr_reflectance_db": -27.0,
+  "otdr_event_count": 4,
+  "temperature_c": 23.0,
+  "humidity_pct": 55.0,
+  "error_count": 6,
+  "alarm_count": 1,
+  "hist_failures_12m": 0
+}

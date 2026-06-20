@@ -1,0 +1,6 @@
+{
+  "mae": 0.0324,
+  "rmse": 0.0409,
+  "r2": 0.9615,
+  "note": "Metrics computed on SIMULATED held-out test set."
+}
